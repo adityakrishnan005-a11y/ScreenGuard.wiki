@@ -54,10 +54,11 @@ Arch packages use `packaging/PKGBUILD` (`makepkg`), and the RPM spec in `packagi
 | APT | Static repository under `apt/` on the `gh-pages` branch | `apt-repo.yml` | Stable releases only |
 | Copr | [the-amibivert/screenguard](https://copr.fedorainfracloud.org/coprs/the-amibivert/screenguard) | Copr build service | Stable releases only |
 | Arch | Signed static repository under `arch/` on the `gh-pages` branch | `arch-repo.yml` | Stable releases only |
-| GitHub Releases | Direct download | The release itself | Stable **and** pre-releases |
+| GitHub Releases | Direct download | The release itself | Stable **and** pre-releases (packages) |
+| `beta` branch | Git on GitHub | Pushed continuously | The full, public source of every beta |
 | AUR | Manual | — | Pending account availability |
 
-**Pre-releases are never pushed to the APT, Arch or Copr repositories.** A beta build is only available as a GitHub release asset, and the stable channel keeps pointing at the last stable release. This is deliberate: it means people who install from the repositories never get an untested build by accident.
+**Package repositories are stable-only; the source never is.** Pre-release packages are never pushed to the APT, Arch or Copr repositories — a beta is only available as a GitHub release asset, and the stable channels keep pointing at the last stable release. This means people who install from the repositories never get an untested build by accident. ScreenGuard itself stays open source throughout: the complete source of every beta is on the public [`beta` branch](https://github.com/adityakrishnan005-a11y/ScreenGuard/tree/beta), and nothing ships in a package that isn't in the repository history.
 
 Both repository workflows run on a published release (or manually), sign the metadata with the project's GPG key and deploy to the `gh-pages` branch. The public key is at `apt/key.asc` and `arch/key.asc`.
 

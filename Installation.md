@@ -2,7 +2,7 @@
 
 ScreenGuard is a Flutter application with a background daemon, four native helpers and a GNOME Shell extension. Pick the install method that matches your distribution.
 
-> **Betas are not in the repositories.** The APT, Arch and Copr repositories always carry the latest **stable** release. Pre-releases such as `v0.1.1-beta.6` are published as GitHub release assets only — download them with the commands further down.
+> **Package repositories are stable-only.** The APT, Arch and Copr repositories always carry the latest **stable** release, so pre-release *packages* (such as `v0.1.1-beta.6`) are only on [GitHub Releases](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases) — the commands further down install them. This is about the pre-built packages: every beta's complete source is public on the [`beta` branch](https://github.com/adityakrishnan005-a11y/ScreenGuard/tree/beta), so you can equally [build a beta from source](Development).
 
 > **Before you start:** ScreenGuard needs the daemon running to track anything. Every method below installs it and can enable it to start at login.
 

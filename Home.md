@@ -24,7 +24,7 @@ Everything stays on your machine. There is no account, no cloud sync and no tele
 | Know what is coming | [Roadmap](Roadmap) |
 | Give feedback | [Feedback](Feedback) |
 
-> **Betas live on the releases page, not in the repositories.** The APT, Arch and Copr repositories always carry the latest stable release. To try a pre-release, download the `.deb`, `.rpm` or tarball from [GitHub Releases](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases) and install it by hand.
+> **Package repositories are stable-only — betas are not closed, though.** The APT, Arch and Copr repositories only ever carry stable releases, so a beta isn't handed to you by your package manager. But every beta is still fully open source: install a pre-built package from [GitHub Releases](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases), or build the exact same source yourself from the public [`beta` branch](https://github.com/adityakrishnan005-a11y/ScreenGuard/tree/beta).
 
 ---
 
