@@ -116,7 +116,7 @@ Settings is a sidebar with five sections:
 |---|---|
 | **General** | Theme, notification and sound masters, per-event controls, feedback |
 | **Limits & Pomodoro** | Pomodoro loop, cycles, break length, strict auto-close |
-| **Diagnostics** | Daemon status and autostart, crash reports, local crash log viewer |
+| **Diagnostics** | Daemon status and autostart, opt-out crash reports and active-install ping, local crash log viewer |
 | **Updates** | Update channel (stable or beta), check frequency, in-app update |
 | **Data** | Storage statistics, per-day deletion, date-range deletion, full wipe |
 
@@ -150,7 +150,7 @@ Beta releases can be included with a separate toggle, and the check frequency ca
 
 Settings → Diagnostics keeps a local list of crash logs, lets you read them, and can open a pre-filled GitHub issue with the stack trace and your environment attached.
 
-Crash reporting is **opt-out** and sends only a random local identifier, the error, the app version, your desktop environment, your display server and your distribution name. It never sends usernames, machine identity or any screen-time or application history. A *Send test ping* button lets you check connectivity yourself.
+Crash reporting and the daily active-install ping are **opt-out**. The ping sends a random local identifier, the app version, your desktop environment, display server, distribution name and build channel. Crash reports add the error message and stack trace. Neither sends usernames, machine identity, screen-time data, application names or window history. A *Send test ping* button lets you check connectivity yourself.
 
 ---
 

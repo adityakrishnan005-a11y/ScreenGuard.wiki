@@ -171,7 +171,7 @@ Local crash logs are kept in:
 
 Settings → **Diagnostics** lists them, lets you read the stack trace and open a pre-filled GitHub issue with your environment attached. The tab carries a badge with the number of stored crash logs.
 
-Crash reports are **opt-out** — Settings → Diagnostics has a switch, plus a *Send test ping* button to check connectivity. Turning reporting off keeps the logs on your machine but sends nothing.
+Anonymous diagnostics are **opt-out** — Settings → Diagnostics has a **Send Anonymous Diagnostics** switch (crash reports and the daily active-install ping), plus a *Send test ping* button to check connectivity. Turning it off keeps crash logs on your machine but sends nothing.
 
 ---
 

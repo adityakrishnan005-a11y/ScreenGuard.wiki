@@ -4,7 +4,7 @@
 
 **ScreenGuard** is a free, privacy-first desktop wellbeing app for Linux. It measures how long you spend in each application, lets you cap how long you can use the apps that steal your attention, and runs Pomodoro focus sessions that block distractions while you work.
 
-Everything stays on your machine. There is no account, no cloud sync and no telemetry of what you do — the app talks to your own SQLite database and nothing else.
+Everything stays on your machine. There is no account and no cloud sync. Your screen-time data never leaves your computer; optional anonymous diagnostics (crash traces and a once-daily active-install ping) can be turned off in **Settings → Diagnostics**.
 
 [![Linux](https://img.shields.io/badge/platform-Linux-blue)](https://github.com/adityakrishnan005-a11y/ScreenGuard)
 [![License](https://img.shields.io/badge/license-GPLv3-green)](https://github.com/adityakrishnan005-a11y/ScreenGuard/blob/main/LICENSE)

@@ -15,7 +15,7 @@ Knowing you spent four hours in a browser is useless on its own. The value is in
 Not "works on GNOME if you are lucky". ScreenGuard supports every X11 desktop out of the box, and GNOME Wayland natively through its own shell extension. KDE Plasma Wayland and Hyprland/Sway are the next targets.
 
 **3. Private by architecture, not by promise.**
-There is no server to send your data to because there is no server. Usage data lives in a SQLite file in your home directory. The only network traffic the app ever makes is a version check against the GitHub API and an optional anonymous crash report — neither carries anything about what you do.
+There is no server holding your usage data because there is no usage server. Usage data lives in a SQLite file in your home directory. The app talks to GitHub for update checks and a small public feedback-config file, and — only when anonymous diagnostics are enabled — sends crash traces plus one active-install ping per day to Sentry. The ping carries a random install ID, the app version, distribution/desktop environment, display server and build channel; it never includes screen-time data, app names, window titles or URLs. Diagnostics are opt-out in **Settings → Diagnostics**.
 
 **4. A tool you keep installed.**
 Nothing here is punitive or preachy. The app limits, the focus sessions and the dashboard are tools; using them or not is up to you. The one design rule is that the app must not become another source of guilt.
