@@ -1,8 +1,8 @@
 # Installation
 
-ScreenGuard is a Flutter application with a background daemon, four native helpers and a GNOME Shell extension. Pick the install method that matches your distribution.
+ScreenGuard is a Flutter application with a background daemon, three native C helpers, a Python X11 fallback and a GNOME Shell extension. Pick the install method that matches your distribution.
 
-> **Package repositories are stable-only.** The APT, Arch and Copr repositories always carry the latest **stable** release, so pre-release *packages* (such as `v0.1.1-beta.6`) are only on [GitHub Releases](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases) — the commands further down install them. This is about the pre-built packages: every beta's complete source is public on the [`beta` branch](https://github.com/adityakrishnan005-a11y/ScreenGuard/tree/beta), so you can equally [build a beta from source](Development).
+> **Package repositories are stable-only.** The APT, Arch and Copr repositories always carry the latest **stable** release. Pre-release *packages* are only on [GitHub Releases](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases) — the commands further down install them. Every beta's complete source is public on the [`beta` branch](https://github.com/adityakrishnan005-a11y/ScreenGuard/tree/beta), so you can equally [build a beta from source](Development).
 
 > **Before you start:** ScreenGuard needs the daemon running to track anything. Every method below installs it and can enable it to start at login.
 
@@ -23,8 +23,8 @@ sudo apt update && sudo apt install screenguard
 ### Option B — standalone `.deb`
 
 ```bash
-wget https://github.com/adityakrishnan005-a11y/ScreenGuard/releases/download/v0.1.1-beta.6/screenguard_0.1.1.beta6-4_amd64.deb
-sudo apt install ./screenguard_0.1.1.beta6-4_amd64.deb
+wget https://github.com/adityakrishnan005-a11y/ScreenGuard/releases/download/v0.1.1/screenguard_0.1.1_amd64.deb
+sudo apt install ./screenguard_0.1.1_amd64.deb
 ```
 
 ---
@@ -41,7 +41,7 @@ sudo dnf install screenguard
 ### Standalone `.rpm`
 
 ```bash
-sudo dnf install https://github.com/adityakrishnan005-a11y/ScreenGuard/releases/download/v0.1.1-beta.6/screenguard-0.1.1.beta6-4.x86_64.rpm
+sudo dnf install https://github.com/adityakrishnan005-a11y/ScreenGuard/releases/download/v0.1.1/screenguard-0.1.1-1.x86_64.rpm
 ```
 
 ---
@@ -72,9 +72,10 @@ sudo pacman -Sy && sudo pacman -S screenguard
 Useful on exotic distros, on systems without systemd, or if you want to run it without touching the system package database.
 
 ```bash
-wget https://github.com/adityakrishnan005-a11y/ScreenGuard/releases/download/v0.1.1-beta.6/screenguard-0.1.1.beta6-4-x86_64.tar.gz
-tar -xzf screenguard-0.1.1.beta6-4-x86_64.tar.gz
-cd screenguard-0.1.1.beta6-4-x86_64
+wget https://github.com/adityakrishnan005-a11y/ScreenGuard/releases/download/v0.1.1/screenguard-0.1.1-x86_64.tar.gz
+mkdir -p screenguard-0.1.1
+tar -xzf screenguard-0.1.1-x86_64.tar.gz -C screenguard-0.1.1
+cd screenguard-0.1.1
 ./install.sh                 # installs to ~/.local
 ./install.sh --system        # installs to /usr/local (needs sudo)
 ```
@@ -154,7 +155,7 @@ sudo pacman -Syu screenguard      # Arch
 
 ScreenGuard also updates itself: **Settings → Updates** can download and install a new version in place. Turn it off if you prefer managing versions yourself.
 
-Beta users must remember that **beta releases are hidden by default** — enable *Include beta releases* in Settings → Updates to see them.
+Beta users must remember that **beta releases are hidden by default** — enable *Include Beta Versions* in Settings → Updates to see them.
 
 ---
 

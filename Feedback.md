@@ -1,6 +1,6 @@
 # Feedback
 
-ScreenGuard is built by one person, and the people running the betas are the reason it is usable at all. Feedback is genuinely welcome — here is the fastest way to give it.
+ScreenGuard is built by one person, and the people using it — on a beta or a stable release — are the reason it is usable at all. Feedback is genuinely welcome — here is the fastest way to give it.
 
 ---
 
@@ -8,7 +8,7 @@ ScreenGuard is built by one person, and the people running the betas are the rea
 
 | I want to… | Go to |
 |---|---|
-| Give general feedback on the beta | [Beta feedback thread](https://github.com/adityakrishnan005-a11y/ScreenGuard/discussions/5) — reply right there |
+| Give general feedback | [Feedback thread](https://github.com/adityakrishnan005-a11y/ScreenGuard/discussions/5) — reply right there |
 | Start a new conversation | [Discussions](https://github.com/adityakrishnan005-a11y/ScreenGuard/discussions/new) |
 | Report a bug | [Open an issue](https://github.com/adityakrishnan005-a11y/ScreenGuard/issues/new) |
 | Ask a question | [Discussions → Q&A](https://github.com/adityakrishnan005-a11y/ScreenGuard/discussions) |

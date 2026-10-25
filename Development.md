@@ -9,7 +9,7 @@ How to build and run ScreenGuard from source.
 | Tool | Why |
 |---|---|
 | Flutter 3.x (Dart ≥ 3.0, < 4.0) | The GUI |
-| A C compiler | The four native helpers in `src/` |
+| A C compiler | The three native C helpers in `src/` (the X11 fallback is Python in `bin/`) |
 | `pkg-config`, `libsqlite3-dev`, `libgtk-3-dev` | `sqlite3` FFI and the Linux desktop target |
 | `xdotool`, `xorg-xprop`, `xprintidle` | X11 tracking and enforcement |
 
@@ -48,6 +48,8 @@ The daemon can be run separately for debugging:
 dart run bin/daemon.dart
 ```
 
+The daemon is currently written in Dart. The v1.5 roadmap targets a C port that preserves the current behavior; until then, the Dart daemon is the implementation to build and debug.
+
 ---
 
 ## Install your own build
@@ -69,12 +71,13 @@ ScreenGuard/
 │   ├── screens/               ← dashboard, focus, settings, lockout screens
 │   ├── services/              ← database, tracker, daemon, updater, notifications
 │   └── widgets/               ← reusable pieces
-├── bin/daemon.dart            ← the background daemon
+├── bin/daemon.dart            ← the background daemon (Dart)
+├── bin/active_window_helper.py ← X11 fallback probe
 ├── extension/                 ← GNOME Shell extension (GJS)
-├── src/                       ← native helpers in C
+├── src/                       ← three native helpers in C
 ├── packaging/                 ← nfpm, RPM spec, PKGBUILD, AppStream metadata
 ├── tools/                     ← build, install and maintenance scripts
-├── docs/assets/               ← screenshots used by the README and the wiki
+├── docs/assets/               ← screenshots used by the README; wiki images live in the wiki repo
 └── test/                      ← unit tests
 ```
 
@@ -94,7 +97,7 @@ This has one consequence worth knowing: **changes made by hand in the database w
 flutter test
 ```
 
-The suite covers the parts that are pure logic and easy to get wrong: the semantic-version comparison, the feedback-request parsing and version gating, and the focus-session state machine.
+The suite covers the parts that are pure logic and easy to get wrong: the telemetry queue/retry and dev-build exclusion logic, and the feedback-request parsing and version gating.
 
 ---
 
@@ -107,7 +110,7 @@ docs(scope): short description
 chore(scope): short description
 ```
 
-Scopes in use: `update`, `feedback`, `focus`, `daemon`, `packaging`, `docs`.
+Scopes in use: `update`, `feedback`, `focus`, `daemon`, `installer`, `telemetry`, `packaging`, `docs`.
 
 ---
 

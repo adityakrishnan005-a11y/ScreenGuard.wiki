@@ -73,10 +73,12 @@ Limits are stored per application, so a limit on Firefox never touches your edit
 
 1. Open the **Focus Mode** tab.
 2. Choose a duration — 15m, 25m, 45m, 60m or a custom value.
-3. Tick the apps that distract you. They are minimised automatically if they open during the session.
+3. Select the apps that distract you. They are minimised automatically if they open during the session.
 4. Press **Start Focus Session**.
 
-![Focus timer](images/focus_mode_timer.png)
+![Focus Mode with app picker](images/focus_mode_timer.png)
+
+*Window transparency is done by Blur My Shell.*
 
 ![Distraction blocker](images/focus_mode_blocker.png)
 

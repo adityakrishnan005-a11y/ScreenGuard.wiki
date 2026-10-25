@@ -12,7 +12,7 @@ ScreenGuard exists to close that gap.
 Knowing you spent four hours in a browser is useless on its own. The value is in the *dashboard*: totals, trends, a per-day breakdown, and a daily goal you can set — so you can see the shape of your day, not just its length.
 
 **2. Works on the desktop you actually have.**
-Not "works on GNOME if you are lucky". ScreenGuard supports every X11 desktop out of the box, and GNOME Wayland natively through its own shell extension. KDE Plasma Wayland and Hyprland/Sway are the next targets.
+Not "works on GNOME if you are lucky". ScreenGuard supports every X11 desktop out of the box, and GNOME Wayland natively through its own shell extension. KDE Plasma Wayland and Hyprland/Sway remain planned.
 
 **3. Private by architecture, not by promise.**
 There is no server holding your usage data because there is no usage server. Usage data lives in a SQLite file in your home directory. The app talks to GitHub for update checks and a small public feedback-config file, and — only when anonymous diagnostics are enabled — sends crash traces plus one active-install ping per day to Sentry. The ping carries a random install ID, the app version, distribution/desktop environment, display server and build channel; it never includes screen-time data, app names, window titles or URLs. Diagnostics are opt-out in **Settings → Diagnostics**.
@@ -35,11 +35,13 @@ ScreenGuard is three cooperating pieces, which is what makes it work on both Way
 - a **background daemon** that samples the active window, records usage and enforces limits while the GUI is closed,
 - a **platform bridge** — a GNOME Shell extension on Wayland, the EWMH/`xdotool` protocol on X11.
 
+The daemon is currently written in Dart. The v1.5 roadmap targets a C port that preserves the current behavior and database contract.
+
 The [Architecture](Architecture) page explains how they talk to each other.
 
 ## Where it is going
 
-The [Roadmap](Roadmap) tracks what is shipped, what is in progress and what is planned. The short version: browser-tab tracking, grouped app limits, native Wayland support for KDE Plasma and Hyprland/Sway, data export and weekly digests.
+The [Roadmap](Roadmap) tracks what is shipped, what is in progress and what is planned. The next major milestones are **v1.2** — a major UI and experience refresh, intentionally feature-light — and **v1.5** — porting the daemon from Dart to C, using the current implementation as the reference. Feature work such as browser-tab tracking, grouped app limits, native Wayland support for KDE Plasma and Hyprland/Sway, data export and weekly digests remains planned.
 
 ## Values
 

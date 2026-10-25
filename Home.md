@@ -8,7 +8,7 @@ Everything stays on your machine. There is no account and no cloud sync. Your sc
 
 [![Linux](https://img.shields.io/badge/platform-Linux-blue)](https://github.com/adityakrishnan005-a11y/ScreenGuard)
 [![License](https://img.shields.io/badge/license-GPLv3-green)](https://github.com/adityakrishnan005-a11y/ScreenGuard/blob/main/LICENSE)
-[![Status](https://img.shields.io/badge/status-beta%20.6-orange)](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases)
+[![Status](https://img.shields.io/badge/status-v0.1.1%20stable-green)](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases)
 
 ---
 
@@ -24,7 +24,9 @@ Everything stays on your machine. There is no account and no cloud sync. Your sc
 | Know what is coming | [Roadmap](Roadmap) |
 | Give feedback | [Feedback](Feedback) |
 
-> **Package repositories are stable-only — betas are not closed, though.** The APT, Arch and Copr repositories only ever carry stable releases, so a beta isn't handed to you by your package manager. But every beta is still fully open source: install a pre-built package from [GitHub Releases](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases), or build the exact same source yourself from the public [`beta` branch](https://github.com/adityakrishnan005-a11y/ScreenGuard/tree/beta).
+> **Package repositories are stable-only.** The APT, Arch and Copr repositories only carry stable releases, so betas are not delivered by your package manager. Pre-release packages are available from [GitHub Releases](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases), and every beta's source is public on the [`beta` branch](https://github.com/adityakrishnan005-a11y/ScreenGuard/tree/beta).
+
+> **Next milestones:** v1.2 is a major UI and experience refresh; v1.5 targets a C port of the daemon. See [Roadmap](Roadmap).
 
 ---
 
@@ -52,7 +54,9 @@ Set a daily cap per application — presets of 30m, 1h, 2h, 4h or any custom val
 
 An animated Pomodoro timer (15m, 25m, 45m, 60m or custom) with a live countdown ring. Pick the apps that distract you and ScreenGuard minimises them if they open during a session. Focus sessions can loop automatically through several work/break cycles.
 
-![Focus timer](images/focus_mode_timer.png)
+![Focus Mode with app picker](images/focus_mode_timer.png)
+
+*Window transparency is done by Blur My Shell.*
 
 ![Distraction blocker](images/focus_mode_blocker.png)
 
@@ -66,7 +70,7 @@ Set a daily screen-time target from the dashboard and get milestone alerts as yo
 
 ### Private and local by design
 
-Session logs live in SQLite on your own machine. No cloud sync, no accounts, no tracking of what you do.
+Session logs live in SQLite on your own machine. No cloud sync, no accounts, and no usage data leaves your machine.
 
 ---
 

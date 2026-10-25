@@ -2,13 +2,13 @@
 
 What is shipped, what is being worked on, and what is planned. The [GitHub releases page](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases) is the source of truth for versions.
 
-Want to influence what happens next? Every planned item below is open for discussion in the [beta feedback thread](https://github.com/adityakrishnan005-a11y/ScreenGuard/discussions/5).
+Want to influence what happens next? Every planned item below is open for discussion in the [feedback thread](https://github.com/adityakrishnan005-a11y/ScreenGuard/discussions/5).
 
 ---
 
 ## Shipped
 
-### Core (v0.1.0 and v0.1.1-beta.3)
+### Core (v0.1.0 → v0.1.1-beta.3)
 
 | Area | What is done |
 |---|---|
@@ -24,7 +24,7 @@ Want to influence what happens next? Every planned item below is open for discus
 | X11 | EWMH tracking through `xprop`, enforcement through `xdotool`, idle through `xprintidle` |
 | Packaging | APT repository, Copr, signed Arch repository, `.deb`, `.rpm`, tarball installer, systemd user preset |
 
-### Stability and diagnostics (v0.1.1-beta.4 → beta.6)
+### Stability and diagnostics (v0.1.1-beta.4 → v0.1.1-beta.6)
 
 | Area | What is done |
 |---|---|
@@ -37,15 +37,34 @@ Want to influence what happens next? Every planned item below is open for discus
 | Enforcement safety | Strict auto-close is now opt-in; the default never closes an application behind your back, it warns and waits |
 | UI | Settings reorganised into a sidebar with five sections, and a GNOME app-grid layout option for the focus app picker |
 
+### v0.1.1 stable
+
+| Area | What is done |
+|---|---|
+| Delivery reliability | The daily active-install ping now retries and queues failed sends; development and CI installs are excluded |
+| Clean shutdown | SIGTERM, SIGINT and SIGHUP are handled cleanly, so logging out no longer looks like a crash |
+| Installer | Fixed the duplicate-daemon restart loop and hardened the update handoff |
+| Focus | Fixed the cached distraction-list bug in the daemon |
+| Privacy | Anonymous diagnostics are documented as opt-out in the README, Settings and wiki |
+| Feedback channel | In-app feedback requests are version-gated and delivered from a public JSON document |
+| Orphan cleanup | Sessions left by unclean stops are closed on the next start, so they no longer inflate the 30-day totals |
+
 ---
 
 ## In progress
 
 | Area | What is happening |
 |---|---|
-| Feedback channel | In-app feedback requests, version-gated and delivered from a public JSON document — **not yet in a release** |
 | X11 correctness | Continued community testing of window tracking and minimisation across desktops |
-| Orphan cleanup | Sessions left behind by unclean stops are closed on the next start, so they stop inflating the 30-day figures |
+
+---
+
+## Long-term milestones
+
+| Version | Focus |
+|---|---|
+| **v1.2** | Major UI and experience refresh — clarity, navigation, accessibility, visual consistency and polish. Intentionally feature-light: fewer new features, more refinement of the experience. |
+| **v1.5** | Port the daemon from Dart to C, using the current Dart implementation as the behavioral reference. The goal is lower runtime overhead and fewer dependencies without changing tracking, limits or focus behavior. |
 
 ---
 
@@ -72,7 +91,6 @@ Want to influence what happens next? Every planned item below is open for discus
 | Translations | The UI strings are ready to be localised; no locale infrastructure yet |
 | Idle-aware limits | Counting only active time towards a limit, instead of wall-clock time |
 | Per-profile limits | Separate budgets for work and personal hours |
-| More native helpers | Replacing the remaining shell-outs with the compiled helpers |
 
 ---
 

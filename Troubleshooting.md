@@ -143,7 +143,7 @@ sudo apt install xdotool
 
 Beta releases are hidden by default, and this surprises people:
 
-- **Settings → Updates → Include beta releases** must be enabled to see pre-releases such as `v0.1.1-beta.6`.
+- **Settings → Updates → Include Beta Versions** must be enabled to see pre-release versions.
 - The check runs once a day by default. Use **Check now** to force it.
 - If the update check is disabled, the app will never look.
 

@@ -32,7 +32,7 @@ Full details, including the code of conduct, live in the repository:
 3. Make your change — keep it focused, and keep the existing style.
 4. Commit with a conventional message: `feat(scope): description`, `fix(scope): description`, `docs(scope): description`.
 5. Run `flutter analyze` and `flutter test` before you push.
-6. Push the branch and open a pull request against `main`.
+6. Push the branch and open a pull request against `beta` for feature work, or `main` for documentation and stable-only fixes.
 
 ---
 

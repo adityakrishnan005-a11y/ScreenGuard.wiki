@@ -15,9 +15,9 @@ Every release publishes the same set of artefacts, built from one source tree:
 | Tarball | `screenguard-<version>-x86_64.tar.gz` | Any distribution, user-level or system-wide |
 | Source tarball | `screenguard-<version>-source.tar.gz` | Reproducibility and auditability |
 
-Each package contains the GUI, the daemon, the four native helpers, the systemd user unit and preset, the desktop entry and the GNOME Shell extension.
+Each package contains the GUI, the daemon, the three native C helpers, the Python X11 fallback, the systemd user unit and preset, the desktop entry and the GNOME Shell extension.
 
-> Beta builds use a suffix for the build revision — `screenguard_0.1.1.beta6-4_amd64.deb` and `screenguard-0.1.1.beta6-4.x86_64.tar.gz` — because a beta can be re-cut several times while the same version number is being tested.
+> Beta builds use a suffix for the build revision — for example `screenguard_<version>.betaN-<revision>_amd64.deb` and `screenguard-<version>.betaN-<revision>.x86_64.tar.gz` — because a beta can be re-cut several times while the same version number is being tested.
 
 ---
 
@@ -39,8 +39,8 @@ gcc -O2 -o screenguard-watchdog src/watchdog.c
 Deb and rpm packages are produced with [nfpm](https://nfpm.goreleaser.com/) using the configs in `packaging/`:
 
 ```bash
-nfpm package -f packaging/nfpm.deb.yaml -t dist/screenguard_0.1.1.beta6-4_amd64.deb
-nfpm package -f packaging/nfpm.rpm.yaml -t dist/screenguard-0.1.1.beta6-4.x86_64.rpm
+nfpm package -f packaging/nfpm.deb.yaml -t dist/screenguard_0.1.1_amd64.deb
+nfpm package -f packaging/nfpm.rpm.yaml -t dist/screenguard-0.1.1-1.x86_64.rpm
 ```
 
 Arch packages use `packaging/PKGBUILD` (`makepkg`), and the RPM spec in `packaging/screenguard.spec` is kept for distributions that prefer a native spec file.
@@ -66,18 +66,19 @@ Both repository workflows run on a published release (or manually), sign the met
 
 ## Release checklist
 
-1. Bump the version in `pubspec.yaml` **and** in `lib/services/app_version.dart` — the app version is centralised there, and the updater, the crash reporter and the feedback service all read it from that single place.
-2. Update the release notes in `README.md`.
-3. Build and verify locally: `flutter analyze`, `flutter test`, then a clean install on at least one X11 desktop and one GNOME Wayland session.
-4. Tag the release `v<version>` and publish it. For a beta, mark it as a **pre-release** so the repository workflows skip it.
-5. The repository workflows rebuild the packages and update the APT and Arch repositories for stable releases only.
-6. Verify `https://adityakrishnan005-a11y.github.io/ScreenGuard/apt/dists/apt/Release` is signed and the package lists are current.
+1. Bump the version in `pubspec.yaml`, `lib/services/app_version.dart`, `packaging/nfpm.deb.yaml`, `packaging/nfpm.rpm.yaml`, `packaging/PKGBUILD`, `packaging/screenguard.spec` and the AppStream metadata.
+2. Build the release artefacts: `./tools/build-tarball.sh <version>`, then the `.deb` and `.rpm` with `nfpm`. Update `packaging/PKGBUILD`'s `sha256sums` from the exact tarball you will upload.
+3. Update the README/wiki version references and write the GitHub release notes. Upload the artefacts without renaming them, and use those exact filenames in the release notes.
+4. Verify locally: `flutter analyze`, `flutter test`, then a clean install on at least one X11 desktop and one GNOME Wayland session.
+5. Tag the release `v<version>` and publish it. For a beta, mark it as a **pre-release** so the repository workflows skip it.
+6. The APT workflow downloads the published `.deb`; the Arch workflow builds from `packaging/PKGBUILD`. Both update their repositories for stable releases only.
+7. Verify `https://adityakrishnan005-a11y.github.io/ScreenGuard/apt/dists/apt/Release` is signed and the package lists are current.
 
 ---
 
 ## The in-app updater
 
-The updater polls the GitHub Releases API once a day, compares semantic versions (including pre-release tags such as `0.1.1-beta.6`), and installs the asset that matches how ScreenGuard was installed:
+The updater polls the GitHub Releases API once a day, compares semantic versions (including pre-release tags such as `0.2.0-beta.1`), and installs the asset that matches how ScreenGuard was installed:
 
 - `/opt/screenguard` → the `.deb` or `.rpm`, installed through `pkexec` so you get a normal password prompt,
 - `~/.local` → the tarball, installed through the bundled `install.sh`,
@@ -91,7 +92,7 @@ Details that matter:
 - After a successful update you get a desktop notification and the new version opens by itself.
 - If elevation is refused, the app shows the exact command to run by hand instead of failing silently.
 
-Beta users must enable *Include beta releases* in Settings → Updates — pre-releases are hidden by default.
+Beta users must enable *Include Beta Versions* in Settings → Updates — pre-releases are hidden by default.
 
 ---
 

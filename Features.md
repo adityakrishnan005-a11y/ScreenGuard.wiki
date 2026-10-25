@@ -61,7 +61,9 @@ A Pomodoro timer that also blocks distractions.
 - **Pomodoro loop** — chain several work/break cycles automatically, with a configurable cycle count (1–20) and break length (1–60 minutes).
 - **App picker layouts** — list rows with tracked time, or a GNOME-style icon grid with a check badge, switched with the *Grid layout* toggle.
 
-![Focus timer](images/focus_mode_timer.png)
+![Focus Mode with app picker](images/focus_mode_timer.png)
+
+*Window transparency is done by Blur My Shell.*
 
 ![Distraction blocker](images/focus_mode_blocker.png)
 
@@ -122,6 +124,28 @@ Settings is a sidebar with five sections:
 
 While the daemon is not running, a **red banner is pinned across every screen** so you always know that tracking has stopped — and Settings → Diagnostics is where you restart it or turn on autostart.
 
+> Window transparency in the screenshots below is done by the **Blur My Shell** GNOME extension, not by ScreenGuard.
+
+#### General
+![Settings — General](images/settings_general.webp)
+*Settings → General. Window transparency is done by Blur My Shell.*
+
+#### Limits & Pomodoro
+![Settings — Limits & Pomodoro](images/settings_limits_pomodoro.webp)
+*Settings → Limits & Pomodoro. Window transparency is done by Blur My Shell.*
+
+#### Diagnostics
+![Settings — Diagnostics](images/settings_diagnostics.webp)
+*Settings → Diagnostics. Window transparency is done by Blur My Shell.*
+
+#### Updates
+![Settings — Updates](images/settings_updates.webp)
+*Settings → Updates. Window transparency is done by Blur My Shell.*
+
+#### Data
+![Settings — Data](images/settings_data.webp)
+*Settings → Data. Window transparency is done by Blur My Shell.*
+
 ---
 
 ## Data control
@@ -142,7 +166,7 @@ Settings → Updates checks the GitHub Releases API once a day, shows the change
 - the installer runs in its own systemd service, so it survives the closing of the app that started it,
 - after a successful update you get a desktop notification and the new version opens by itself.
 
-Beta releases can be included with a separate toggle, and the check frequency can be set to daily or weekly.
+Pre-release versions can be included with the **Include Beta Versions** toggle, and the check frequency can be set to daily or weekly.
 
 ---
 
@@ -162,7 +186,7 @@ When the maintainer needs input on a specific decision, ScreenGuard can show a s
 
 ## What is not in the app yet
 
-Browser-tab tracking, grouped app limits, native Wayland support for KDE Plasma and Hyprland/Sway, data export and weekly digests. See the [Roadmap](Roadmap) for where each of them stands.
+The next major milestones are **v1.2** — a major UI and experience refresh, intentionally feature-light — and **v1.5** — a C port of the daemon. Feature work still planned: browser-tab tracking, grouped app limits, native Wayland support for KDE Plasma and Hyprland/Sway, data export and weekly digests. See the [Roadmap](Roadmap) for where each of them stands.
 
 ---
 

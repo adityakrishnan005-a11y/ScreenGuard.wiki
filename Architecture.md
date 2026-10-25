@@ -1,6 +1,6 @@
 # Architecture
 
-ScreenGuard is three cooperating processes, four native helpers and a database. This page explains how they fit together and why.
+ScreenGuard is three cooperating processes, three native C helpers, a Python X11 fallback and a database. This page explains how they fit together and why.
 
 ```mermaid
 graph TD
@@ -27,7 +27,9 @@ The GUI is a **client**. Closing the window does not stop tracking.
 
 ### 2. The daemon — `bin/daemon.dart`
 
-A single-file Dart program compiled to a native binary (`screenguard-daemon`). It is the only component that:
+A single-file Dart program compiled to a native binary (`screenguard-daemon`). The current daemon is written in Dart; the v1.5 roadmap targets a C port that preserves its behavior and database contract. Until then, this section describes the Dart implementation.
+
+It is the only component that:
 
 - samples the foreground window every few seconds,
 - writes usage sessions,
@@ -58,14 +60,14 @@ The extension also exposes `CloseActiveWindow()` and `CloseWindowByPid()`, and r
 
 ## Native helpers
 
-Four small C programs in `src/` handle the parts that must not depend on the Dart runtime, on `notify-send`, or on optional system tools:
+Three small C programs in `src/`, plus a Python fallback in `bin/`, handle the parts that must not depend on the Dart runtime, on `notify-send`, or on optional system tools:
 
 | Binary | Purpose |
 |---|---|
 | `screenguard-notify` | Sends desktop notifications over D-Bus, with `notify-send` as a fallback. Doing this natively means alerts behave the same on systemd and on non-systemd systems (OpenRC, runit) |
 | `screenguard-killer` | Closes a window through an escalating, data-safe chain: polite window-close request → `SIGTERM` → process-tree `SIGKILL` → Proton-native `wineserver -k` → guarded pattern-kill |
 | `screenguard-watchdog` | A ~19 KB supervisor that detects a crashed daemon and restarts it with exponential backoff, across all Linux init systems |
-| `active_window_helper.py` | Fallback window probe for unusual X11 setups |
+| `bin/active_window_helper.py` | Fallback window probe for unusual X11 setups |
 
 The killer's escalation is what makes **Close** actually work on Proton games, which ignore ordinary signals.
 
