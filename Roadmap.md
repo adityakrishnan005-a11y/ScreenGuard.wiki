@@ -49,13 +49,22 @@ Want to influence what happens next? Every planned item below is open for discus
 | Feedback channel | In-app feedback requests are version-gated and delivered from a public JSON document |
 | Orphan cleanup | Sessions left by unclean stops are closed on the next start, so they no longer inflate the 30-day totals |
 
+### v1.1.2 stable
+
+| Area | What is done |
+|---|---|
+| GNOME 51 support added | Added support for GNOME 51  |
+| Changed versioning scheme from v0.x.y ---> vX.Y.Z | reference: X- Major Version Y- Sub version Z- Patch |
+
 ---
 
 ## In progress
 
 | Area | What is happening |
 |---|---|
-| X11 correctness | Continued community testing of window tracking and minimisation across desktops |
+| UI Overhaul and Cinnamon wayland support | Continued personal testing of cinnamon wayland (no code shipped yet publicly) and UI changes(latest beta version) |
+| Per-profile limits (expected v1.2)(In beta testing) | Separate budgets for work and personal hours |
+
 
 ---
 
@@ -63,8 +72,8 @@ Want to influence what happens next? Every planned item below is open for discus
 
 | Version | Focus |
 |---|---|
-| **v1.2** | Major UI and experience refresh — clarity, navigation, accessibility, visual consistency and polish. Intentionally feature-light: fewer new features, more refinement of the experience. |
-| **v1.5** | Port the daemon from Dart to C, using the current Dart implementation as the behavioral reference. The goal is lower runtime overhead and fewer dependencies without changing tracking, limits or focus behavior. |
+| **v1.2.0** | Major UI and experience refresh — clarity, navigation, accessibility, visual consistency and polish. Intentionally feature-light: fewer new features, more refinement of the experience. |
+| **v1.5.0** | Port the daemon from Dart to C, using the current Dart implementation as the behavioral reference. The goal is lower runtime overhead and fewer dependencies without changing tracking, limits or focus behavior. |
 
 ---
 
@@ -73,14 +82,15 @@ Want to influence what happens next? Every planned item below is open for discus
 | Item | What it means |
 |---|---|
 | **Browser-tab tracking** | Track individual tabs (YouTube, Reddit, Docs) instead of grouping all browsing under one browser entry |
-| **Categorised app-group limits** | Give several apps a shared budget — for example, all social media capped at one hour a day combined |
+| **Categorised app-group limits** (expected v1.2)(Dev not started) | Give several apps a shared budget — for example, all social media capped at one hour a day combined |
 | **KDE Plasma Wayland** | Native support through the Plasma window-management protocols |
 | **Hyprland / Sway Wayland** | Native support through `wlr-foreign-toplevel-management` |
 | **Data export** | Export your history to CSV or JSON for your own analysis |
-| **Weekly digest reports** | Automated PDF or Markdown summaries of weekly productivity trends |
-| **Strict mode for limits** | Hard lockouts that refuse extra time once a daily limit is reached, rather than offering a grace window |
-| **Flathub and Snap** | Official packages outside the distribution repositories |
+| **Weekly digest reports** (expected v1.2)(Dev not started)| Automated PDF or Markdown summaries of weekly productivity trends |
+| **Strict mode for limits** (expected v1.2)(Dev not started)| Hard lockouts that refuse extra time once a daily limit is reached, rather than offering a grace window |
 | **AUR package** | Once account registration on the AUR is available again |
+| **Android and Android tv version** | Bring screenguard to work on Android and Android tv (Full Daemon change for these two) |
+| **Ecosystem like Mac and apple for wellbeing** | Control limits and modes and database from other devices as well as from sndroid , make one device master and others agent via LAN connection only -serverless privacy respecting |
 
 ---
 
@@ -90,7 +100,6 @@ Want to influence what happens next? Every planned item below is open for discus
 |---|---|
 | Translations | The UI strings are ready to be localised; no locale infrastructure yet |
 | Idle-aware limits | Counting only active time towards a limit, instead of wall-clock time |
-| Per-profile limits | Separate budgets for work and personal hours |
 
 ---
 
