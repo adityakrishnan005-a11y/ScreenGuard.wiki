@@ -76,11 +76,9 @@ Limits are stored per application, so a limit on Firefox never touches your edit
 3. Select the apps that distract you. They are minimised automatically if they open during the session.
 4. Press **Start Focus Session**.
 
-![Focus Mode with app picker](images/focus_mode_timer.png)
+![Focus Mode with app picker](images/focus_mode.png)
 
 *Window transparency is done by Blur My Shell.*
-
-![Distraction blocker](images/focus_mode_blocker.png)
 
 You can **pause** and **resume** a session, and **cancel** it. If you use long sessions, turn on the Pomodoro loop in Settings → Limits & Pomodoro to chain several work/break cycles automatically. App blocking is suspended during breaks — open whatever you like while you are on one.
 

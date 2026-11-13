@@ -8,7 +8,7 @@ Everything stays on your machine. There is no account and no cloud sync. Your sc
 
 [![Linux](https://img.shields.io/badge/platform-Linux-blue)](https://github.com/adityakrishnan005-a11y/ScreenGuard)
 [![License](https://img.shields.io/badge/license-GPLv3-green)](https://github.com/adityakrishnan005-a11y/ScreenGuard/blob/main/LICENSE)
-[![Status](https://img.shields.io/badge/status-v0.1.1%20stable-green)](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases)
+[![Status](https://img.shields.io/badge/status-v1.1.2%20stable-green)](https://github.com/adityakrishnan005-a11y/ScreenGuard/releases)
 
 ---
 
@@ -42,7 +42,7 @@ See today's screen time next to your 30-day totals and daily average, with an in
 
 Slide back week by week and tap any bar in the chart to open that specific day's app breakdown.
 
-![Week navigation](images/week_history_prev.png)
+![Reports](images/reports.png)
 
 ### Daily app limits
 
@@ -54,11 +54,9 @@ Set a daily cap per application — presets of 30m, 1h, 2h, 4h or any custom val
 
 An animated Pomodoro timer (15m, 25m, 45m, 60m or custom) with a live countdown ring. Pick the apps that distract you and ScreenGuard minimises them if they open during a session. Focus sessions can loop automatically through several work/break cycles.
 
-![Focus Mode with app picker](images/focus_mode_timer.png)
+![Focus Mode with app picker](images/focus_mode.png)
 
 *Window transparency is done by Blur My Shell.*
-
-![Distraction blocker](images/focus_mode_blocker.png)
 
 ### Steam and Proton games
 

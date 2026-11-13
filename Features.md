@@ -20,9 +20,9 @@ The landing screen answers one question: where did the day go?
 
 Slide back and forward through weeks with the `<` / `>` arrows, then tap any bar in the chart to open that day's app breakdown — for example *Most Used Apps (Wednesday, 12 August)*.
 
-![Previous week](images/week_history_prev.png)
+![Reports](images/reports.png)
 
-![Next week](images/week_history_next.png)
+![Per-app detail](images/app_detail.png)
 
 ---
 
@@ -61,11 +61,9 @@ A Pomodoro timer that also blocks distractions.
 - **Pomodoro loop** — chain several work/break cycles automatically, with a configurable cycle count (1–20) and break length (1–60 minutes).
 - **App picker layouts** — list rows with tracked time, or a GNOME-style icon grid with a check badge, switched with the *Grid layout* toggle.
 
-![Focus Mode with app picker](images/focus_mode_timer.png)
+![Focus Mode with app picker](images/focus_mode.png)
 
 *Window transparency is done by Blur My Shell.*
-
-![Distraction blocker](images/focus_mode_blocker.png)
 
 ---
 
@@ -127,24 +125,27 @@ While the daemon is not running, a **red banner is pinned across every screen** 
 > Window transparency in the screenshots below is done by the **Blur My Shell** GNOME extension, not by ScreenGuard.
 
 #### General
-![Settings — General](images/settings_general.webp)
-*Settings → General. Window transparency is done by Blur My Shell.*
+![Settings — General](images/settings_general.png)
+*Settings → General: theme mode, notifications, sounds and custom audio.*
+
+![Settings — General, alert events](images/settings_general_alerts.png)
+*Settings → General, continued: per-event alert toggles and the feedback controls.*
 
 #### Limits & Pomodoro
-![Settings — Limits & Pomodoro](images/settings_limits_pomodoro.webp)
-*Settings → Limits & Pomodoro. Window transparency is done by Blur My Shell.*
+![Settings — Limits & Pomodoro](images/settings_limits_pomodoro.png)
+*Settings → Limits & Pomodoro.*
 
 #### Diagnostics
-![Settings — Diagnostics](images/settings_diagnostics.webp)
-*Settings → Diagnostics. Window transparency is done by Blur My Shell.*
+![Settings — Diagnostics](images/settings_diagnostics.png)
+*Settings → Diagnostics: daemon status, autostart and anonymous diagnostics.*
 
 #### Updates
-![Settings — Updates](images/settings_updates.webp)
-*Settings → Updates. Window transparency is done by Blur My Shell.*
+![Settings — Updates](images/settings_updates.png)
+*Settings → Updates: check frequency, beta channel and current version.*
 
 #### Data
-![Settings — Data](images/settings_data.webp)
-*Settings → Data. Window transparency is done by Blur My Shell.*
+![Settings — Data](images/settings_data.png)
+*Settings → Data: stored usage, range deletion and the danger zone.*
 
 ---
 
